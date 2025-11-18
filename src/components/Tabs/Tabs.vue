@@ -1,18 +1,12 @@
 <template>
-  <TabGroup
-    v-bind="
-      as !== 'template'
-        ? {
-            as,
-            class: ['flex flex-1 overflow-hidden', vertical ? '' : 'flex-col '],
-          }
-        : {}
-    "
-    :defaultIndex="tabIndex"
-    :selectedIndex="tabIndex"
-    @change="(idx) => (tabIndex = idx)"
-  >
-    <slot>
+  <TabGroup v-bind="as !== 'template'
+      ? {
+        as,
+        class: ['flex flex-1 !bg-[#F05A28] overflow-hidden', vertical ? '' : 'flex-col '],
+      }
+      : {}
+    " :defaultIndex="tabIndex" :selectedIndex="tabIndex" @change="(idx) => (tabIndex = idx)">
+    <slot v-bind="{ tab: props.tabs[tabIndex] }">
       <TabList v-slot="{ tab, selected }">
         <slot name="tab-item" v-bind="{ tab, selected }" />
       </TabList>

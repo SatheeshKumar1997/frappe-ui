@@ -4,35 +4,37 @@
     :class="
       t.vertical
         ? 'flex-col border-r overflow-y-auto'
-        : 'gap-7.5 border-b overflow-x-auto items-center px-5'
+        : 'gap-7.5 bottom-1 overflow-x-auto items-center px-5'
     "
   >
     <Tab
       ref="tabRef"
       as="template"
-      v-for="(tab, i) in t.tabs"
+      v-for="(tab, i) in t.tabs || []"
       :key="i"
       v-slot="{ selected }"
       class="focus:outline-none focus:transition-none"
     >
       <slot v-bind="{ tab, selected }">
         <button
-          class="flex items-center gap-1.5 text-base text-ink-gray-5 duration-300 ease-in-out hover:text-ink-gray-9"
+          class="flex items-center gap-1.5 text-base text-ink-gray-5 duration-300 ease-in-out"
           :class="[
-            selected ? 'text-ink-gray-9' : '',
+            selected
+              ? '!text-[#F05A28] dark:!text-[#F05A28]'
+              : 'text-ink-gray-5 hover:text-[#F05A28] dark:text-white dark:hover:text-[#F05A28]',
             t.vertical
               ? 'py-2.5 px-4 border-r border-transparent hover:border-outline-gray-3'
               : 'py-3 border-b border-transparent hover:border-outline-gray-3',
           ]"
         >
           <component v-if="tab.icon" :is="tab.icon" class="size-4" />
-          {{ tab.label }}
+          {{ tab?.label }}
         </button>
       </slot>
     </Tab>
     <div
       ref="indicator"
-      class="tab-indicator absolute bg-surface-gray-7"
+      class="tab-indicator absolute !bg-[#F05A28]"
       :class="[t.vertical ? 'right-0 w-px' : 'bottom-0 h-px', transitionClass]"
     />
   </TabList>

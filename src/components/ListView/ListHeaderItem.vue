@@ -5,7 +5,7 @@
     :class="item.align ? alignmentMap[item.align] : 'justify-between'"
   >
     <div
-      class="flex items-center space-x-2 truncate text-sm text-ink-gray-5"
+      class="flex items-center space-x-2 truncate text-md font-medium text-[#262626] dark:!text-[#FFFFFF]"
       :class="$attrs.class"
     >
       <slot name="prefix" v-bind="{ item }" />

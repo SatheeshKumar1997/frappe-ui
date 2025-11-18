@@ -3,15 +3,15 @@
     :is="list.options.getRowRoute ? 'router-link' : 'div'"
     :class="[
       roundedClass,
-      isSelected || isActive ? 'bg-surface-gray-2' : '',
+      isSelected || isActive ? 'bg-surface-gray-2 dark:!bg-[#232830]' : '',
       isHoverable ? 'cursor-pointer' : '',
       isHoverable
         ? isSelected || isActive
-          ? 'hover:bg-surface-gray-3'
-          : 'hover:bg-surface-menu-bar'
+          ? 'hover:bg-surface-gray-3 dark:hover:!bg-[#232830]'
+          : 'hover:bg-surface-menu-bar dark:hover:!bg-[#232830]'
         : '',
     ]"
-    class="flex flex-col transition-all duration-300 ease-in-out"
+    class="flex flex-col dark:hover:!bg-black"
     v-bind="{
       to: list.options.getRowRoute ? list.options.getRowRoute(row) : undefined,
       onClick: (e) => onRowClick(row, e),
@@ -19,10 +19,11 @@
   >
     <component
       :is="list.options.getRowRoute ? 'template' : 'button'"
-      class="[all:unset] hover:[all:unset]"
+      class="[all:unset] hover:[all:unset] dark:hover:!bg-black"
+      style="padding: 0px !important;"
     >
       <div
-        class="grid items-center space-x-4 px-2"
+        class="grid items-center space-x-4 px-3"
         :style="{
           height: rowHeight,
           gridTemplateColumns: getGridTemplateColumns(
@@ -39,7 +40,7 @@
         >
           <Checkbox
             :modelValue="isSelected"
-            class="cursor-pointer duration-300"
+            class="cursor-pointer duration-300 dark:!bg-[#232830]"
             @click.stop="list.toggleRow(row[list.rowKey])"
           />
         </div>
@@ -50,6 +51,7 @@
             alignmentMap[column.align],
             i == 0 ? 'text-ink-gray-9' : 'text-ink-gray-7',
           ]"
+          class="dark:!text-[#E8E8E8]"
         >
           <slot v-bind="{ idx: i, column, item: row[column.key], isActive }">
             <component
@@ -75,11 +77,12 @@
       <div
         v-if="!isLastRow"
         class="h-px border-t"
-        :class="
-          roundedClass === 'rounded' || roundedClass?.includes?.('rounded-b')
-            ? 'mx-2 border-outline-gray-1'
-            : 'border-t-[--surface-gray-2]'
-        "
+        :class="[
+          (roundedClass === 'rounded' || roundedClass?.includes?.('rounded-b'))
+            ? 'border-outline-gray-1'
+            : 'border-t-[--surface-gray-2]',
+          'dark:!border-[#656565]'
+        ]"
       />
     </component>
   </component>

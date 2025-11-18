@@ -54,7 +54,7 @@ const labelClasses = computed(() => {
 const inputClasses = computed(() => {
   let baseClasses = props.disabled
     ? 'border-outline-gray-2 bg-surface-menu-bar text-ink-gray-3'
-    : 'border-outline-gray-4 text-ink-gray-9 hover:border-outline-gray-5 focus:ring-offset-0 focus:border-outline-gray-8 active:border-outline-gray-6 transition'
+    : 'border-solid border-black border-outline-gray-4 text-[#F05A28] hover:border-[#F05A28] focus:ring-offset-0 focus:border-[#F05A28] active:border-[#F05A28] transition'
 
   let interactionClasses = props.disabled
     ? ''
@@ -64,7 +64,8 @@ const inputClasses = computed(() => {
 
   let sizeClasses = {
     sm: 'w-3.5 h-3.5',
-    md: 'w-4 h-4',
+    md: 'w-4.5 h-4.5',
+    lg: 'w-6 h-6',
   }[props.size]
 
   return [baseClasses, interactionClasses, sizeClasses]

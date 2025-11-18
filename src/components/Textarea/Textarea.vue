@@ -54,7 +54,7 @@ const inputClasses = computed(() => {
     subtle:
       'border border-[--surface-gray-2] bg-surface-gray-2 placeholder-ink-gray-4 hover:border-outline-gray-modals hover:bg-surface-gray-3 focus:bg-surface-white focus:border-outline-gray-4 focus:shadow-sm focus:ring-0 focus-visible:ring-2 focus-visible:ring-outline-gray-3',
     outline:
-      'border border-outline-gray-2 bg-surface-white placeholder-ink-gray-4 hover:border-outline-gray-3 hover:shadow-sm focus:bg-surface-white focus:border-outline-gray-4 focus:shadow-sm focus:ring-0 focus-visible:ring-2 focus-visible:ring-outline-gray-3',
+      'outline-border border-[#898989 !important] !h-[100px] !rounded-[8px] dark:!bg-[#101213] dark:!text-[white] dark:!border-[#898989!important] bg-surface-white placeholder-ink-gray-4 hover:border-outline-gray-3 hover:shadow-sm focus:bg-surface-white focus:border-outline-gray-4 focus:shadow-sm focus:ring-0 focus-visible:ring-2 focus-visible:ring-outline-gray-3',
     disabled: [
       'border bg-surface-gray-1 placeholder-ink-gray-3',
       props.variant === 'outline'
@@ -97,3 +97,8 @@ let handleChange = (e: Event) => {
 
 defineExpose({ el: textareaRef })
 </script>
+<style>
+.outline-border{
+  border: 1px solid #898989;
+}
+</style>

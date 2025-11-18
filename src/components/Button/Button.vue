@@ -100,7 +100,7 @@ const buttonClasses = computed(() => {
   }[props.theme]
 
   let outlineClasses = {
-    gray: 'text-ink-gray-8 bg-surface-white bg-surface-white border border-outline-gray-2 hover:border-outline-gray-3 active:border-outline-gray-3 active:bg-surface-gray-4',
+    gray: 'text-ink-gray-8 bg-surface-white bg-surface-white hover:border-outline-gray-3 active:border-outline-gray-3 active:bg-surface-gray-4',
     blue: 'text-ink-blue-3 bg-surface-white border border-outline-blue-1 hover:border-blue-400 active:border-blue-400 active:bg-blue-300',
     green:
       'text-green-800 bg-surface-white border border-outline-green-2 hover:border-green-500 active:border-green-500 active:bg-green-300',
@@ -127,6 +127,18 @@ const buttonClasses = computed(() => {
     solid: solidClasses,
     outline: outlineClasses,
     ghost: ghostClasses,
+    custom: `
+    custom-button !text-white bg-[#F05A28] hover:bg-[#d94f21] active:bg-[#c7471d]
+     !h-[46px] !px-[24px] !py-[12px] gap-[10px] !text-[16px]
+    font-medium transition-all duration-200 focus:outline-none
+    disabled:opacity-100 disabled:cursor-not-allowed
+  `,
+  cancel: `
+    cancel-button text-[#1F3F3A] bg-[#F4F5F9] border-[#E0E0E0]
+    dark:!text-white dark:!bg-black
+    hover:bg-[#EAEAEA] active:bg-[#D9D9D9]
+    !h-[46px] !px-[24px] !py-[12px] !text-[16px]
+    font-medium transition-all duration-200`
   }[props.variant]
 
   let themeVariant: ThemeVariant = `${props.theme}-${props.variant}`
@@ -236,3 +248,13 @@ const handleClick = () => {
 const rootRef = ref()
 defineExpose({ rootRef })
 </script>
+<style>
+.custom-button {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+.cancel-button {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+}
+</style>

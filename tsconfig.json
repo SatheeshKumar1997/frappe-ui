@@ -11,7 +11,10 @@
     "esModuleInterop": true,
     "lib": ["ESNext", "DOM"],
     "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
     "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
     "types": ["vitest/globals", "unplugin-icons/types/vue"],
     "baseUrl": ".",
     "paths": {
@@ -30,7 +33,8 @@
     "frappe/**/*.vue",
     "frappe/index.js",
     "vitest.config.ts",
-    "vitest.setup.ts"
+    "vitest.setup.ts",
+    "env.d.ts"
   ],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

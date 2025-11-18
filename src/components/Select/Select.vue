@@ -111,7 +111,7 @@ const selectClasses = computed(() => {
     subtle:
       'border border-[--surface-gray-2] bg-surface-gray-2 hover:border-outline-gray-modals hover:bg-surface-gray-3 focus:border-outline-gray-4 focus:ring-0 focus-visible:ring-2 focus-visible:ring-outline-gray-3',
     outline:
-      'border border-outline-gray-2 bg-surface-white hover:border-outline-gray-3 focus:border-outline-gray-4 focus:ring-0 focus-visible:ring-2 focus-visible:ring-outline-gray-3',
+      'outline-border !h-[52px] !rounded-[8px] bg-surface-white hover:border-outline-gray-3 focus:border-outline-gray-4 focus:ring-0 focus-visible:ring-2 focus-visible:ring-outline-gray-3  dark:!bg-[#101213] dark:!text-[white] dark:!border-[#898989!important]',
     ghost:
       'bg-transparent border-transparent hover:bg-surface-gray-3 focus:bg-surface-gray-3 focus:border-outline-gray-4 focus:ring-0 focus-visible:ring-2 focus-visible:ring-outline-gray-3',
     disabled: [
@@ -142,3 +142,8 @@ let prefixClasses = computed(() => {
   }[props.size]
 })
 </script>
+<style>
+.outline-border{
+  border: 1px solid #898989;
+}
+</style>

@@ -1,7 +1,8 @@
 <template>
   <div class="relative flex w-full flex-1 flex-col overflow-x-auto">
     <div
-      class="flex w-max min-w-full flex-col overflow-y-hidden"
+      class="flex w-max min-w-full flex-col overflow-y-hidden bg-[#FFFFFF] dark:!bg-[#232830] border border-solid border-[#E7E7E7] dark:!border-[#656565] rounded-[16px]"
+      style="border: 1px solid #E7E7E7;"
       :class="$attrs.class"
       :style="$attrs.style"
     >

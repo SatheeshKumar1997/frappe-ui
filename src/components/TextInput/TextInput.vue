@@ -109,11 +109,11 @@ const inputClasses = computed(() => {
   let variant = props.disabled ? 'disabled' : props.variant
   let variantClasses = {
     subtle:
-      'border border-[--surface-gray-2] bg-surface-gray-2 placeholder-ink-gray-4 hover:border-outline-gray-modals hover:bg-surface-gray-3 focus:bg-surface-white focus:border-outline-gray-4 focus:shadow-sm focus:ring-0 focus-visible:ring-2 focus-visible:ring-outline-gray-3',
+      'border border-[--surface-gray-2] bg-surface-gray-2 placeholder-ink-gray-4 hover:border-outline-gray-modals hover:bg-surface-gray-3 focus:bg-surface-white focus:border-outline-gray-4 focus:shadow-sm focus:ring-0 focus-visible:ring-2 focus-visible:ring-outline-gray-3 dark:!bg-[#101213] dark:!border-[#898989]',
     outline:
-      'border border-outline-gray-2 bg-surface-white placeholder-ink-gray-4 hover:border-outline-gray-3 hover:shadow-sm focus:bg-surface-white focus:border-outline-gray-4 focus:shadow-sm focus:ring-0 focus-visible:ring-2 focus-visible:ring-outline-gray-3',
+      'outline-border border-[#898989 !important] !h-[52px] !rounded-[8px] bg-surface-white placeholder-ink-gray-4 hover:border-outline-gray-3 hover:shadow-sm focus:bg-surface-white focus:border-outline-gray-4 focus:shadow-sm focus:ring-0 focus-visible:ring-2 focus-visible:ring-outline-gray-3 dark:!bg-[#101213] dark:!text-[white] dark:!border-[#898989!important]',
     disabled: [
-      'border bg-surface-gray-1 placeholder-ink-gray-3',
+      'outline-border dark:!bg-[#101213] dark:!text-[white] dark:!border-[#898989!important] border-[#898989 !important] !h-[52px] !rounded-[8px] bg-surface-white placeholder-ink-gray-4',
       props.variant === 'outline'
         ? 'border-outline-gray-2'
         : 'border-transparent',
@@ -159,3 +159,8 @@ let handleChange = (e: Event) => {
   emitChange((e.target as HTMLInputElement).value)
 }
 </script>
+<style>
+.outline-border{
+  border: 1px solid #898989;
+}
+</style>
